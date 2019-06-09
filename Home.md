@@ -9,4 +9,6 @@ springcloud-euraka微服务功能是进行所有服务的注册和发现管理�
 springcloud-service-admin微服务模块是一个服务提供者，这里的demo比较简单，仅仅只是返回请求的数据。   
 springcloud-web-admin-ribbon微服务模块是一个基于ribbon的服务消费者，主要是调用了springcloud-service-admin这个服务，返回get请求的json数据，并且实现负载均衡。    
 springcloud-web-admin-feign微服务模块是一个基于feign的服务消费者，与上个服务的功能相同，但feign集成了ribbon，所以feign的功能更加强大，使用更多。   
-springcloud-
+springcloud-zuul模块是一个服务提供者，实现api网关理由转发和请求过滤。由于服务数量较多（小公司项目的服务上百。大公司服务上万）而且每个服务的端口不同，所以客户端访问服务的地址是需要进行统一url前缀，配置zuul组件实现不同地址间的路由转发。除此之外，利用zuulfilter实现有权限的请求的过滤（比如需要登陆后才能进行的请求）。       
+springcloud-config模块也是一个服务提供者，进行所有服务的配置的分布式管理，从而实现云配置。由于服务较多，相似的配置也较多而且所以为了区分开发环境（dev）、测试环境（test）和生产环境（prod）提高开发效率和可用性，所有需要将原来服务的本地的application配置文件存放到远程仓库中，原来的服务再调用远程仓库地址下的配置文件。在该项目中，只是将ribbon微服务模块进行了云配置，并且远程仓库中设置了web-admin-ribbon-dev(开发环境下)和web-admin-ribbon-prod(生成环境下)。   
+config文件夹就是远程仓库。
